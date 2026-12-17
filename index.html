@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiSalud</title>
+<meta name="claude:search" content="Projektwebseite der Gesundheits-App MiSalud auf Deutsch. Sie erklärt Impfplan, Vorsorgeuntersuchungen, eigene Werte und Reisemedizin, den Erinnerungs- und Terminablauf, weitere Funktionen, Startländer und geplante Ausbaustufen. Grüne Landingpage mit App-Logo, Handy-Ansicht und einer Liste mit Neuigkeiten.">
+<meta name="description" content="MiSalud bringt dich zur richtigen Zeit zur Ärztin oder zum Arzt: Impfplan, Vorsorge, eigene Werte und Reisemedizin nach offiziellen Empfehlungen deines Landes.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1712);--ink:light-dark(#10251a,#e6f2ea);--soft:light-dark(#4a5e52,#a9bfb1);
+--panel:light-dark(#eef7f1,#13241b);--line:light-dark(#d5e7db,#22382b);
+--deep:#0b5a2f;--green:#0e8a45;--lime:#2dcc6f;--wm:light-dark(#106234,#e6f2ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(30px,4.4vw,44px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{font-size:19px;color:var(--soft)}
+
+/* Kopfzeile */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:-.02em;flex:none}
+.brand img{width:36px;height:36px}
+.brand b{color:var(--lime);font-weight:800}.brand span{color:var(--wm)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+@media(max-width:720px){nav a:not(.k){display:none}}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* Hero */
+.hero{background:linear-gradient(225deg,#19d158 0%,#0e8a45 45%,#007f3a 100%);color:#fff;padding:clamp(48px,7vw,88px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.hero h1{color:#fff}
+.hero p{font-size:20px;color:#e9fff1}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 clamp(40px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;background:#fff;color:var(--deep)}
+.btn.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cta{margin-bottom:8px}}
+
+/* Handy */
+.phone{justify-self:center;width:min(330px,88vw);background:#0b1510;border-radius:44px 44px 0 0;padding:14px 14px 0;box-shadow:0 30px 80px rgba(0,40,20,.45)}
+.screen{background:#f4faf6;color:#10251a;border-radius:32px 32px 0 0;padding:22px 18px 26px;font-size:14px;line-height:1.4}
+.screen .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.screen .top img{width:30px;height:30px}
+.screen h4{margin:0;font-size:20px;font-weight:800}
+.prog{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bar{height:10px;background:#dcefe3;border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,#2dcc6f,#0e8a45);border-radius:9px}
+.rem{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border-left:5px solid #0e8a45;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rem.s{border-color:#f2a33a}
+.rem b{display:block;font-size:16px}
+.rem small{color:#4a5e52;font-size:13px}
+.rem .acts{display:flex;gap:8px;margin-top:10px}
+.rem .acts span{font-size:13px;font-weight:700;padding:7px 10px;border-radius:9px;background:#e6f5ec;color:#0b5a2f}
+.rem .acts span:first-child{background:#0e8a45;color:#fff}
+.note{font-size:13px;color:#4a5e52;text-align:center;margin-top:12px}
+
+/* Grundprinzip */
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:36px}
+.princ div{border-top:3px solid var(--green);padding-top:16px}
+.princ p{color:var(--soft);font-size:16px}
+
+/* Säulen */
+.pillars{background:var(--panel)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:36px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px}
+.pill svg{width:48px;height:48px;margin-bottom:14px}
+.pill ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px}
+.pill li{margin-bottom:6px}
+
+/* Ablauf */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:64px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:56px;right:-8px;height:2px;background:var(--line)}
+.steps p{color:var(--soft);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 68px;min-height:56px}.steps li::after{display:none}}
+
+/* Funktionen */
+.feat{background:var(--deep);color:#e6f2ea}
+.feat h2{color:#fff}.feat .lead{color:#bfe3cc}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:32px}
+.fgrid div{padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+.fgrid h3{color:#fff;font-size:18px;margin-bottom:4px}
+.fgrid p{color:#bfe3cc;font-size:16px;margin:0}
+
+/* Wohlbefinden */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:32px}
+.two div{background:var(--panel);border-radius:20px;padding:26px}
+.two ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:16px}
+
+/* Länder */
+.lands{display:flex;flex-direction:column;gap:10px;margin-top:32px}
+.land{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.land b{font-size:19px}
+.land span{color:var(--soft);font-size:16px}
+.land.first b{color:var(--green)}
+.badge{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;background:var(--green);color:#fff;border-radius:999px;padding:2px 10px;vertical-align:2px}
+@media(max-width:560px){.land{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Ausbau + Neuigkeiten */
+.road{background:var(--panel)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:32px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.plan{list-style:none;padding:0;margin:0}
+.plan li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:12px;border-radius:50%;border:3px solid var(--green)}
+.plan b{display:block}
+.plan span{color:var(--soft);font-size:16px}
+.news{display:flex;flex-direction:column;gap:14px}
+.news article{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.news time{font-size:14px;font-weight:700;color:var(--green)}
+.news h3{font-size:18px;margin:4px 0 6px}
+.news p{margin:0;color:var(--soft);font-size:16px}
+
+footer{background:#0b1510;color:#a9bfb1;padding:48px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .brand span{color:#e6f2ea}
+footer p{margin:0;max-width:60ch}
+.imp{flex-basis:100%;border-top:1px solid #22382b;padding-top:20px}
+.imp h3{color:#e6f2ea;font-size:16px;margin-bottom:6px}
+.imp a{color:#e6f2ea}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="MiSalud Startseite"><img src="icon.svg" alt=""><div><b>Mi</b><span>Salud</span></div></a>
+  <nav aria-label="Abschnitte">
+   <a href="#saeulen">Säulen</a>
+   <a href="#ablauf">So funktioniert's</a>
+   <a href="#funktionen">Funktionen</a>
+   <a href="#laender">Länder</a>
+   <a class="k" href="#neu">Neuigkeiten</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">In Entwicklung · Start zuerst in Österreich</span>
+   <h1>Zur richtigen Zeit zur Ärztin oder zum Arzt.</h1>
+   <p>MiSalud zeigt dir, welche Impfungen und Vorsorgeuntersuchungen laut offiziellem Plan deines Landes anstehen, erinnert dich rechtzeitig, hilft beim Termin und plant danach automatisch den nächsten Schritt.</p>
+   <div class="cta">
+    <a class="btn" href="#saeulen">Was MiSalud kann</a>
+    <a class="btn o" href="#neu">Neuigkeiten</a>
+   </div>
+  </div>
+  <div class="phone" aria-label="Beispielansicht der App">
+   <div class="screen">
+    <div class="top"><h4>Heute</h4><img src="icon.svg" alt=""></div>
+    <div class="prog"><b>Vorsorge 2027</b><br><small>3 von 5 erledigt</small><div class="bar"><i></i></div></div>
+    <div class="rem s">
+     <b>Grippeimpfung</b>
+     <small>Saisonal empfohlen · Vorwarnung: in 4 Wochen</small>
+     <div class="acts"><span>Termin eintragen</span><span>1 Tag später</span></div>
+    </div>
+    <div class="rem">
+     <b>Zahnarzt-Kontrolle</b>
+     <small>Termin am 14. Jänner, 9:30 · im Kalender</small>
+    </div>
+    <div class="rem">
+     <b>FSME-Auffrischung</b>
+     <small>Fällig im Frühjahr · Erinnerung kommt rechtzeitig</small>
+    </div>
+    <div class="note">Beispielansicht</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Empfehlungen, keine Diagnosen.</h2>
+  <p class="lead">MiSalud bewertet nichts und stellt keine Diagnosen. Die App zeigt, was offizielle Stellen empfehlen, und motiviert dich, rechtzeitig hinzugehen.</p>
+  <div class="princ">
+   <div><h3>Offizielle Quellen</h3><p>Jede Empfehlung geht auf eine staatliche oder internationale Quelle zurück, die in der App verlinkt ist. Ändert sich eine Empfehlung, erfährst du es mit Begründung und entscheidest selbst.</p></div>
+   <div><h3>Nur was du brauchst</h3><p>Jedes Modul ist einzeln wählbar. Wer nur den Impfpass nutzt, sieht nur den Impfpass. Hinweise auf andere Module gibt es höchstens einmal im Monat, als eine kleine Textzeile.</p></div>
+   <div><h3>Deine Daten bleiben bei dir</h3><p>Verschlüsselt und lokal gespeichert. Backups werden schon auf dem Gerät verschlüsselt, lokal oder auf einem Cloud-Server deiner Wahl.</p></div>
+   <div><h3>Jederzeit vollständig löschen</h3><p>Willst du gehen, löscht MiSalud alle deine Daten sicher. Vorher kannst du die geplanten Termine für 2, 5 oder 10 Jahre in deinen Kalender übernehmen.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pillars" id="saeulen">
+ <div class="wrap">
+  <h2>Vier Säulen für deine Gesundheit.</h2>
+  <p class="lead">Kein anderes Angebot in den Startländern vereint alle vier.</p>
+  <div class="pgrid">
+   <div class="pill">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#0e8a45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6l12 12M36 12L16 32l-6-6L30 6M13 29l-7 7M6 36l6 6M20 20l4 4M25 15l4 4"/></svg>
+    <h3>Impfplan</h3>
+    <ul>
+     <li>Grundlage ist der empfohlene Impfplan deines Wohnsitzlandes.</li>
+     <li>Impfpass fotografieren, die KI liest die Einträge aus, oder von Hand eingeben.</li>
+     <li>Zeigt, was offen oder fällig ist.</li>
+     <li>Grippe und FSME werden zur passenden Jahreszeit erinnert.</li>
+     <li>Impfnachweis zum Vorzeigen, nur zur Information; gültig bleibt der offizielle Impfpass.</li>
+    </ul>
+   </div>
+   <div class="pill">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#0e8a45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="32" height="34" rx="4"/><path d="M17 5v6M31 5v6M8 18h32M17 29l5 5 9-10"/></svg>
+    <h3>Vorsorge</h3>
+    <ul>
+     <li>Staatlich empfohlene Untersuchungen nach Alter und Geschlecht.</li>
+     <li>Von deiner Ärztin oder deinem Arzt empfohlene Untersuchungen eintragen.</li>
+     <li>Zahnarzt- und Augenkontrollen mit Erinnerung.</li>
+     <li>Entwicklungs- und Schuluntersuchungen für Kinder.</li>
+    </ul>
+   </div>
+   <div class="pill">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#0e8a45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h36M10 32l9-10 7 6 12-14"/><circle cx="38" cy="14" r="2.5"/></svg>
+    <h3>Eigene Werte und Befunde</h3>
+    <ul>
+     <li>Größe, Gewicht, Blutdruck und Laborwerte als Verlauf.</li>
+     <li>Erbliche Erkrankungen in der Familie festhalten.</li>
+     <li>Laufende Behandlungen wie Physiotherapie mit Terminerinnerung.</li>
+     <li>Die App dokumentiert nur und leitet aus Werten nichts ab.</li>
+    </ul>
+   </div>
+   <div class="pill">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#0e8a45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 20l-14 6-10 14-4-2 5-12-9 4-4-4 4-2 6 1 18-8c3-1 6 0 8 3z"/></svg>
+    <h3>Reisemedizin</h3>
+    <ul>
+     <li>Empfohlene Reiseimpfungen für dein Ziel, zum Beispiel Malaysia.</li>
+     <li>Dank Impfplan siehst du nur, was dir noch fehlt.</li>
+     <li>Liste für die Reiseapotheke, zum Vorlegen in der Apotheke.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ablauf">
+ <div class="wrap">
+  <h2>Von der Erinnerung bis zum nächsten Termin.</h2>
+  <p class="lead">Jede Impfung und jede Untersuchung, ob offiziell oder ärztlich empfohlen, läuft durch denselben Ablauf.</p>
+  <ol class="steps">
+   <li><h3>Vorwarnung</h3><p>Standardmäßig ein Monat vor Fälligkeit, in Wochen oder Tagen einstellbar.</p></li>
+   <li><h3>Arzt finden</h3><p>Deine Ärztinnen und Ärzte sind hinterlegt, sonst schlägt die App welche vor, samt Öffnungszeiten und guter Anrufzeit.</p></li>
+   <li><h3>Reagieren</h3><p>Erinnerung verschieben oder den Termin eintragen, auf Wunsch gleich im Kalender.</p></li>
+   <li><h3>Nachfrage</h3><p>Am Tag danach fragt die App, ob der Termin stattgefunden hat.</p></li>
+   <li><h3>Weiter planen</h3><p>Die nächste Dosis oder Untersuchung wird im richtigen Abstand eingeplant. Sonst gibt es einen neuen Termin.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="feat" id="funktionen">
+ <div class="wrap">
+  <h2>Was MiSalud noch kann.</h2>
+  <p class="lead">Alles, was man vorzeigen muss, lässt sich auf dieselbe Weise teilen: als PDF über WhatsApp oder iMessage, direkt am Handy, zum Ausdrucken oder per QR-Code.</p>
+  <div class="fgrid" id="fgrid"></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Sport, Wohlbefinden und Geist.</h2>
+  <p class="lead">Auch Termine für Bewegung und Erholung laufen durch denselben Erinnerungsablauf. Ohne Diagnose, ohne Bewertung.</p>
+  <div class="two">
+   <div><h3>Körper</h3><ul><li>Sportstunden, Personal Training und feste Termine wie Tennis</li><li>Abgleich mit Sport-Apps, vorerst über den Kalender</li><li>Massage, Wellness und Beauty</li><li>Termine bei der Ernährungsberatung</li></ul></div>
+   <div><h3>Geist</h3><ul><li>Yoga, Meditation und Achtsamkeitskurse</li><li>Psychotherapie und Coaching mit Erinnerung</li><li>Bewusste Auszeiten planen, etwa Digital-Detox</li><li>Einfaches Stimmungs- und Schlaftagebuch, nur als Verlauf</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="pillars" id="laender">
+ <div class="wrap">
+  <h2>Sieben Länder zum Start.</h2>
+  <p class="lead">Jedes Land mit seinen eigenen offiziellen Plänen. In fünf Sprachen: Deutsch, Englisch, Spanisch, Französisch und Italienisch.</p>
+  <div class="lands" id="lands"></div>
+  <p style="margin-top:20px;color:var(--soft)">Die übrigen EU-Länder folgen später, Land für Land.</p>
+ </div>
+</section>
+
+<section class="road" id="neu" style="background:var(--bg)">
+ <div class="wrap">
+  <h2>Was als Nächstes kommt.</h2>
+  <div class="rgrid">
+   <div>
+    <h3 style="margin-bottom:12px">Geplante Ausbaustufen</h3>
+    <ul class="plan" id="plan"></ul>
+   </div>
+   <div>
+    <h3 style="margin-bottom:12px">Neuigkeiten</h3>
+    <div class="news" id="news"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="icon.svg" alt=""><div><b>Mi</b><span>Salud</span></div></a>
+  <p>MiSalud ist in Entwicklung. Die App gibt Empfehlungen auf Basis offizieller Quellen und ersetzt keine ärztliche Beratung.</p>
+  <div id="impressum" class="imp">
+   <h3>Impressum</h3>
+   <p>Medieninhaber und für den Inhalt verantwortlich:<br>Thomas Morelli, Wöllersdorf, Österreich<br>E-Mail: <a href="mailto:thomas.morelli@gmail.com">thomas.morelli@gmail.com</a></p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== HIER AKTUALISIEREN =====
+   Neue Meldung: oben in NEUIGKEITEN einen Eintrag ergänzen (neueste zuerst). */
+const NEUIGKEITEN = [
+ {datum:"17. Dezember 2026", titel:"Die Projektseite ist online", text:"Hier stellen wir MiSalud vor und berichten laufend über neue Funktionen."},
+ {datum:"Dezember 2026", titel:"Die App entsteht", text:"Die Entwicklung hat begonnen: eine App für iPhone, iPad, Mac, Android und Windows aus einem gemeinsamen Code."},
+ {datum:"Dezember 2026", titel:"Frankreich und Italien kommen dazu", text:"Neben Österreich, Deutschland, der Schweiz, den USA und Spanien gehören jetzt auch Frankreich und Italien zu den Startländern."}
+];
+
+const FUNKTIONEN = [
+ ["Familienmodus","Für Kinder und ältere Eltern, als Familienpaket für bis zu 5 Personen, optional 10."],
+ ["Notfallpass","Blutgruppe, Allergien, Unverträglichkeiten und Medikamente, abrufbar vom Sperrbildschirm."],
+ ["Wichtige Dokumente","Patientenverfügung, Vorsorgevollmacht und Organspende-Status beim Notfallpass."],
+ ["Medikamentenplan","Einnahme-Erinnerung, Hinweis, wenn eine Packung zur Neige geht oder ein Rezept ausläuft."],
+ ["Ärzte und Kontakte","Hausarzt, Fachärzte und Apotheke für jedes Familienmitglied an einem Ort."],
+ ["Für den Arztbesuch","Eine Zusammenfassung mit Befunden, Laborwerten und offenen Fragen."],
+ ["Fortschrittsbalken","Auf einen Blick sehen, wie viel Vorsorge schon erledigt ist."],
+ ["Psychische Gesundheit","Anlaufstellen und Hilfenummern für dein Land, schnell auffindbar."],
+ ["Apple Health und Health Connect","Anbindung an die Gesundheitsdaten von iPhone und Android."],
+ ["Seniorenmodus","Große Schrift und klare Ansichten."]
+];
+
+const LAENDER = [
+ ["Österreich","Nationaler Impfplan und Vorsorgeprogramm",1],
+ ["Deutschland","Nationale Empfehlungen"],
+ ["Schweiz","Nationale Empfehlungen"],
+ ["USA","Vorsorge nach den Empfehlungen der USPSTF"],
+ ["Spanien","Nationaler Kalender plus 19 regionale Kalender"],
+ ["Frankreich","Jährlich aktualisierter nationaler Impfkalender und organisierte Früherkennung"],
+ ["Italien","Nationaler Impfplan (PNPV) mit regionalen Impfkalendern"]
+];
+
+const AUSBAU = [
+ ["Umzugs- und Expat-Modus","Bisherige Impfungen werden auf den Plan des neuen Landes umgelegt, der Impfpass übersetzt."],
+ ["Ausländische Dokumente","Impfpässe und Befunde fotografieren, übersetzen und an der richtigen Stelle ablegen."],
+ ["Eltern-Kind-Pass","Ein eigenes Modul für Schwangerschaft und Kinder."],
+ ["Haustiere","Impfungen, Entwurmung und Tierarzttermine für Hund und Katze, mit Reisecheck."],
+ ["Für Firmen","Arbeitgeber stellen MiSalud für die betriebliche Gesundheitsvorsorge bereit."],
+ ["Für Arztpraxen","Praxen erinnern ihre Patienten an Fälliges, nur mit deren ausdrücklicher Zustimmung."]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+$("news").innerHTML = NEUIGKEITEN.map(n => `<article><time>${esc(n.datum)}</time><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p></article>`).join("");
+$("fgrid").innerHTML = FUNKTIONEN.map(([t,d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("lands").innerHTML = LAENDER.map(([l,d,f]) => `<div class="land${f?" first":""}"><b>${esc(l)}${f?'<span class="badge">Zuerst</span>':""}</b><span>${esc(d)}</span></div>`).join("");
+$("plan").innerHTML = AUSBAU.map(([t,d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
