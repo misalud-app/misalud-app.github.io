@@ -161,7 +161,7 @@ footer p{margin:0;max-width:60ch}
    <span class="tag">In Entwicklung · Start zuerst in Österreich</span>
    <h1>Zur richtigen Zeit zur Ärztin oder zum Arzt.</h1>
    <p>MiSalud soll dich an Impfungen und Vorsorgeuntersuchungen erinnern und dir helfen, den nächsten Termin zu planen.</p>
-   <p><strong>Prototyp 0.2.0</strong> · Im Familienbereich lassen sich jetzt mehrere Profile auf einem Gerät verwalten. Die vier Gesundheitsmodule zeigen weiterhin eine Vorschau.</p>
+   <p><strong>Prototyp 0.2.1</strong> · Familienprofile lassen sich jetzt einzeln schützen und gemeinsam verschlüsselt sichern. Die vier Gesundheitsmodule zeigen weiterhin eine Vorschau.</p>
    <div class="cta">
     <a class="btn" href="#saeulen">Die vier Module</a>
     <a class="btn o" href="#neu">Neuigkeiten</a>
@@ -197,7 +197,7 @@ footer p{margin:0;max-width:60ch}
   <div class="princ">
    <div><h3>Offizielle Quellen</h3><p>Jede Empfehlung geht auf eine staatliche oder internationale Quelle zurück, die in der App verlinkt ist. Ändert sich eine Empfehlung, erfährst du es mit Begründung und entscheidest selbst.</p></div>
    <div><h3>Nur was du brauchst</h3><p>Jedes Modul ist einzeln wählbar. Wer nur den Impfpass nutzt, sieht nur den Impfpass. Hinweise auf andere Module gibt es höchstens einmal im Monat, als eine kleine Textzeile.</p></div>
-   <div><h3>Deine Daten bleiben bei dir</h3><p>Geplant sind eine verschlüsselte Speicherung auf deinem Gerät und verschlüsselte Backups, lokal oder bei einem Cloud-Anbieter deiner Wahl.</p></div>
+   <div><h3>Deine Daten bleiben bei dir</h3><p>Der Prototyp speichert Profile lokal verschlüsselt. Eine verschlüsselte Sicherungsdatei kannst du selbst speichern und wieder einspielen. Automatische Synchronisierung ist noch nicht verfügbar.</p></div>
    <div><h3>Jederzeit vollständig löschen</h3><p>Willst du gehen, löscht MiSalud alle deine Daten sicher. Vorher kannst du die geplanten Termine für 2, 5 oder 10 Jahre in deinen Kalender übernehmen.</p></div>
   </div>
  </div>
@@ -328,6 +328,7 @@ footer p{margin:0;max-width:60ch}
 /* ===== HIER AKTUALISIEREN =====
    Neue Meldung: oben in NEUIGKEITEN einen Eintrag ergänzen (neueste zuerst). */
 const NEUIGKEITEN = [
+ {datum:"18. Dezember 2026", titel:"Mehr Privatsphäre für Familien · 0.2.1", text:"Im internen Prototyp hat jedes Profil einen Avatar und ein Wohnsitzland. Verwandtschaft und Geschlecht sind freiwillige Angaben. Ein eigenes Profilpasswort schützt persönliche Details. Name und Avatar bleiben für die Familie sichtbar. Neu sind verschlüsselte Sicherungen und die Wiederherstellung. Die optionale Entsperrung mit Face ID oder Touch ID ist für Gerätetests vorbereitet."},
  {datum:"17. Dezember 2026", titel:"Familienprofile in Version 0.2.0", text:"Im internen Prototyp kannst du Profile anlegen, bearbeiten, wechseln und löschen. Für jedes Profil genügt ein Name oder Spitzname. Das Geburtsdatum ist freiwillig. Die App speichert die Profile lokal verschlüsselt. Ein gemeinsames Passwort öffnet alle Profile. Eine Passwortwiederherstellung und eigene Backups gibt es noch nicht."},
  {datum:"17. Dezember 2026", titel:"Erster Prototyp 0.1.0", text:"Im internen Prototyp lassen sich Land, Sprache, Schriftgröße und sichtbare Module einstellen. Die App merkt sich die Auswahl auf dem Gerät. Die Navigation passt sich an die Bildschirmbreite an."},
  {datum:"17. Dezember 2026", titel:"Die Projektseite ist online", text:"Hier stellen wir MiSalud vor und berichten laufend über neue Funktionen."},
